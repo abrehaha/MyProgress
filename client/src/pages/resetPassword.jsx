@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { supabase } from "../supabaseClient";
-import "./auth.css";
+import AuthModal from "../AuthModal";
 
 function ResetPassword() {
   const [password, setPassword] = useState("");
@@ -38,68 +38,48 @@ function ResetPassword() {
   }
 
   return (
-    <div>
-      <nav className="auth-topbar">
-        <Link to="/" className="auth-topbar-brand">← MyProgress</Link>
-      </nav>
+    <AuthModal title="Set New Password">
+      <p className="subtitle">Choose a new password for your account.</p>
 
-      <div className="auth-page">
-        <div className="auth-card">
-          <h1>Set a new password</h1>
-          <p className="auth-subtitle">Choose a new password for your account.</p>
+      {success ? (
+        <p className="message notice" role="status">
+          Password updated. Taking you to sign in...
+        </p>
+      ) : (
+        <form onSubmit={handleSubmit}>
+          <label htmlFor="password" className="sr-only">New password</label>
+          <input
+            className="field"
+            type="password"
+            id="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="New Password"
+            autoComplete="new-password"
+            autoFocus
+            required
+          />
 
-          {error && <div className="auth-error">{error}</div>}
+          <label htmlFor="confirm" className="sr-only">Re-type new password</label>
+          <input
+            className="field"
+            type="password"
+            id="confirm"
+            value={confirm}
+            onChange={(e) => setConfirm(e.target.value)}
+            placeholder="Re-type New Password"
+            autoComplete="new-password"
+            required
+          />
 
-          {success ? (
-            <p style={{ textAlign: "center", color: "#374151" }}>
-              Password updated. Taking you to log in...
-            </p>
-          ) : (
-            <form onSubmit={handleSubmit}>
-              <div className="auth-field">
-                <label htmlFor="password">New password</label>
-                <div className="auth-input-wrap">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <rect x="5" y="11" width="14" height="9" rx="2" />
-                    <path d="M8 11V7a4 4 0 0 1 8 0v4" />
-                  </svg>
-                  <input
-                    type="password"
-                    id="password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="At least 8 characters"
-                    required
-                  />
-                </div>
-              </div>
+          {error && <p className="message error" role="alert">{error}</p>}
 
-              <div className="auth-field">
-                <label htmlFor="confirm">Confirm new password</label>
-                <div className="auth-input-wrap">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <rect x="5" y="11" width="14" height="9" rx="2" />
-                    <path d="M8 11V7a4 4 0 0 1 8 0v4" />
-                  </svg>
-                  <input
-                    type="password"
-                    id="confirm"
-                    value={confirm}
-                    onChange={(e) => setConfirm(e.target.value)}
-                    placeholder="Re-enter new password"
-                    required
-                  />
-                </div>
-              </div>
-
-              <button type="submit" className="auth-submit" disabled={loading}>
-                {loading ? "Updating..." : "Update password"}
-              </button>
-            </form>
-          )}
-        </div>
-      </div>
-    </div>
+          <button type="submit" className="submit" disabled={loading}>
+            {loading ? "Updating..." : "Update password"}
+          </button>
+        </form>
+      )}
+    </AuthModal>
   );
 }
 

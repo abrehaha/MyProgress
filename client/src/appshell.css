@@ -1,0 +1,147 @@
+.app-shell {
+  min-height: 100vh;
+  background: #f4f4f4;
+  color: #1c1c1c;
+  font-family: "Roboto", system-ui, "Segoe UI", sans-serif;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  padding: 1.5rem clamp(1.25rem, 5vw, 3.75rem);
+  background: #fff;
+  color: #1c1c1c;
+  border-bottom: 2px solid #1c1c1c;
+}
+
+.app-brand {
+  font-size: 1.75rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: inherit;
+  text-decoration: none;
+}
+
+.app-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.75rem;
+}
+
+.app-nav a,
+.app-nav button {
+  font: inherit;
+  font-size: 1rem;
+  color: inherit;
+  text-decoration: none;
+  background: none;
+  border: 0;
+  padding: 0.25rem 0;
+  cursor: pointer;
+  text-underline-offset: 0.35em;
+}
+
+.app-nav a:hover,
+.app-nav button:hover,
+.app-nav a.active {
+  text-decoration: underline;
+}
+
+.app-shell a:focus-visible,
+.app-shell button:focus-visible {
+  outline: 2px solid #1c1c1c;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.app-main {
+  padding: 1.5rem clamp(1.25rem, 5vw, 3.75rem) 4rem;
+}
+
+.app-main .page-title {
+  margin: 0 0 1.5rem;
+  font-family: inherit;
+  font-size: 2rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #1c1c1c;
+}
+
+.app-main .section-title {
+  margin: 2rem 0 0.75rem;
+  font-family: inherit;
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: #1c1c1c;
+}
+
+.placeholder {
+  padding: 2.5rem 1.5rem;
+  border: 1px dashed #b8b8b8;
+  border-radius: 12px;
+  color: #6b6b6b;
+  text-align: center;
+}
+
+.panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  background: #fff;
+  border: 1px solid #e2e2e2;
+  border-radius: 12px;
+}
+
+.app-main .btn {
+  display: inline-block;
+  padding: 0.7rem 1.5rem;
+  border-radius: 999px;
+  background: #1c1c1c;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.app-main .btn:hover {
+  background: #3a3a3a;
+}
+
+.target-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 1rem;
+}
+
+.target-card {
+  padding: 1.5rem;
+  background: #fff;
+  border: 1px solid #e2e2e2;
+  border-radius: 12px;
+}
+
+.target-card .target-value {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #1c1c1c;
+}
+
+.target-card .target-label {
+  margin-top: 0.25rem;
+  color: #6b6b6b;
+}
+
+.profile-line {
+  margin-bottom: 1.25rem;
+  color: #6b6b6b;
+}

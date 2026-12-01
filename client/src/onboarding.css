@@ -1,0 +1,110 @@
+.onboarding-card {
+  width: 100%;
+  max-width: 600px;
+  box-sizing: border-box;
+  margin: 1rem auto 0;
+  padding: 2.75rem clamp(1.25rem, 6vw, 3.25rem) 2.25rem;
+  background: #fff;
+  border: 1px solid #e2e2e2;
+  border-radius: 4px;
+  color: #3d3d3d;
+}
+
+.onboarding-card .onboarding-title {
+  margin: 0 0 0.75rem;
+  font-family: inherit;
+  font-size: 1.9rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-align: center;
+  color: #3d3d3d;
+}
+
+.onboarding-card .onboarding-subtitle {
+  margin: 0 0 2rem;
+  font-size: 0.95rem;
+  text-align: center;
+  color: #6b6b6b;
+}
+
+.onboarding-card .ob-field {
+  margin: 0 0 1.25rem;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.onboarding-card .ob-field label,
+.onboarding-card .ob-field legend {
+  display: block;
+  padding: 0;
+  margin: 0 0 0.25rem 0.5rem;
+  font-size: 0.85rem;
+  color: #6b6b6b;
+}
+
+.onboarding-card .ob-input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.85rem 0.5rem;
+  border: 0;
+  border-bottom: 1px solid #ececec;
+  border-radius: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 1rem;
+  color: #1c1c1c;
+}
+
+.onboarding-card .ob-input::placeholder {
+  color: #6b6b6b;
+}
+
+.onboarding-card .ob-input:focus {
+  outline: 2px solid #3d3d3d;
+  outline-offset: -2px;
+  border-radius: 4px;
+  background: #f6f6f6;
+}
+
+.onboarding-card .ob-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 1rem;
+}
+
+.onboarding-card .ob-error {
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+  color: #b3261e;
+}
+
+.onboarding-card .ob-submit {
+  display: block;
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 1.05rem 1rem;
+  border: 0;
+  border-radius: 4px;
+  background: #3d3d3d;
+  color: #fff;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.onboarding-card .ob-submit:hover:not(:disabled) {
+  background: #2a2a2a;
+}
+
+.onboarding-card .ob-submit:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.onboarding-card .ob-submit:focus-visible {
+  outline: 2px solid #3d3d3d;
+  outline-offset: 3px;
+}

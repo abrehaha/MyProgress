@@ -1,0 +1,438 @@
+/* Shared styles for the Weight, Nutrition, Exercise and Home pages */
+.app-main .card {
+  background: #fff;
+  border: 1px solid #e2e2e2;
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+}
+
+.app-main .stack > * + * {
+  margin-top: 1.25rem;
+}
+
+.app-main .muted {
+  margin: 0;
+  color: #6b6b6b;
+  font-size: 0.95rem;
+}
+
+.app-main .error {
+  margin: 0.75rem 0 0;
+  color: #b3261e;
+  font-size: 0.95rem;
+}
+
+.app-main .notice {
+  margin: 0.75rem 0 0;
+  color: #1b6b3a;
+  font-size: 0.95rem;
+}
+
+/* Buttons */
+.app-main button.btn {
+  border: 0;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.app-main .btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.app-main .btn-secondary {
+  background: transparent;
+  color: #1c1c1c;
+  border: 1px solid #1c1c1c;
+}
+
+.app-main button.btn-secondary {
+  border: 1px solid #1c1c1c;
+}
+
+.app-main .btn-secondary:hover {
+  background: #1c1c1c;
+  color: #fff;
+}
+
+.app-main .link-btn {
+  background: none;
+  border: 0;
+  padding: 0.25rem 0;
+  font: inherit;
+  font-size: 0.9rem;
+  color: #1c1c1c;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+/* Form fields */
+.app-main .form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 0.75rem 1rem;
+  align-items: end;
+}
+
+.app-main .form-field label {
+  display: block;
+  margin: 0 0 0.15rem 0.5rem;
+  font-size: 0.85rem;
+  color: #6b6b6b;
+}
+
+.app-main .field-input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.75rem 0.5rem;
+  border: 0;
+  border-bottom: 1px solid #d9d9d9;
+  border-radius: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 1rem;
+  color: #1c1c1c;
+}
+
+.app-main .field-input::placeholder {
+  color: #6b6b6b;
+}
+
+.app-main .field-input:focus {
+  outline: 2px solid #3d3d3d;
+  outline-offset: -2px;
+  border-radius: 4px;
+  background: #f6f6f6;
+}
+
+/* Date navigation */
+.app-main .date-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.app-main .date-nav .date-label {
+  min-width: 9rem;
+  text-align: center;
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+.app-main .icon-btn {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 50%;
+  background: #e6e6e6;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: #1c1c1c;
+  cursor: pointer;
+}
+
+.app-main .icon-btn:hover {
+  background: #d6d6d6;
+}
+
+/* Nutrition summary and bars */
+.app-main .cal-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2.5rem;
+}
+
+.app-main .stat-value {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.app-main .stat-label {
+  margin: 0.15rem 0 0;
+  color: #6b6b6b;
+  font-size: 0.95rem;
+}
+
+.app-main .macro-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 1.25rem 2rem;
+  margin-top: 1.5rem;
+}
+
+.app-main .macro-head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.4rem;
+  font-size: 0.95rem;
+}
+
+.app-main .bar {
+  height: 10px;
+  border-radius: 999px;
+  background: #e8e8e8;
+  overflow: hidden;
+}
+
+.app-main .bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: #1c1c1c;
+}
+
+.app-main .bar-fill.over {
+  background: #b3261e;
+}
+
+/* Lists */
+.app-main .entry-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.app-main .entry-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #ececec;
+}
+
+.app-main .entry-list li:last-child {
+  border-bottom: 0;
+}
+
+.app-main .entry-title {
+  margin: 0;
+  font-weight: 500;
+}
+
+/* Exercise */
+.app-main .day-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.app-main .day-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  width: 100%;
+  padding: 1.25rem 1.5rem;
+  background: #fff;
+  border: 1px solid #e2e2e2;
+  border-radius: 12px;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.app-main .day-card:hover {
+  border-color: #1c1c1c;
+}
+
+.app-main .day-name {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.app-main .day-exercise {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.15rem 0;
+  font-size: 0.9rem;
+  color: #6b6b6b;
+}
+
+.app-main .exercise-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin: 0 0 0.75rem;
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+.app-main .set-row {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.app-main .set-row + .set-row {
+  margin-top: 0.25rem;
+}
+
+.app-main .set-head {
+  font-size: 0.85rem;
+  color: #6b6b6b;
+}
+
+.app-main .form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.app-main .session-title {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0 0 0.5rem;
+  font-weight: 500;
+}
+
+.app-main .session-line {
+  margin: 0.2rem 0;
+  font-size: 0.95rem;
+}
+
+/* Home */
+.app-main .target-sub {
+  margin: 0.5rem 0 0;
+  color: #6b6b6b;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 520px) {
+  .app-main .set-row {
+    grid-template-columns: 2.5rem 1fr 1fr auto;
+    gap: 0.5rem;
+  }
+}
+
+/* Row actions, danger buttons, and screen-reader text */
+.app-main .row-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.25rem 1rem;
+}
+
+.app-main .inline-input {
+  width: 7rem;
+}
+
+.app-main .link-btn.danger {
+  color: #b3261e;
+}
+
+.app-main .btn-danger {
+  background: #b3261e;
+  color: #fff;
+}
+
+.app-main .btn-danger:hover {
+  background: #8f1d17;
+}
+
+.app-main .btn-danger:disabled:hover {
+  background: #b3261e;
+}
+
+.app-main .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.app-main .confirm-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-top: 0.75rem;
+}
+
+/* Profile */
+.app-main .profile-head {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.app-main .avatar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  background: #1c1c1c;
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.app-main .profile-name {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 500;
+}
+
+.app-main .danger-zone {
+  border-color: #e8b9b5;
+}
+
+/* Rest timer */
+.app-main .chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.app-main .chip {
+  padding: 0.4rem 1rem;
+  border: 1px solid #1c1c1c;
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  font-size: 0.9rem;
+  color: #1c1c1c;
+  cursor: pointer;
+}
+
+.app-main .chip[aria-pressed="true"] {
+  background: #1c1c1c;
+  color: #fff;
+}
+
+.app-main .timer-time {
+  margin: 0.75rem 0 0.25rem;
+  font-size: 3.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.app-main .timer-time.done {
+  color: #b3261e;
+}

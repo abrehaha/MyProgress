@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { useNavigate, Link, Navigate } from "react-router-dom";
+import { useNavigate, useLocation, Link, Navigate } from "react-router-dom";
 import { supabase } from "../supabaseClient";
-import "./auth.css";
 import { useAuth } from "../AuthContext";
+import AuthModal from "../AuthModal";
 
 function Login() {
   const { user } = useAuth();
@@ -11,6 +11,8 @@ function Login() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
+  const notice = location.state?.notice;
 
   if (user) return <Navigate to="/" replace />;
 
@@ -30,70 +32,46 @@ function Login() {
   }
 
   return (
-    <div>
-      <nav className="auth-topbar">
-        <Link to="/" className="auth-topbar-brand">← MyProgress</Link>
-        <Link to="/signup" className="auth-topbar-link">Need an account? Sign up</Link>
-      </nav>
+    <AuthModal title="Welcome to MyProgress">
+      <form onSubmit={handleSubmit}>
+        <label htmlFor="email" className="sr-only">Email</label>
+        <input
+          className="field"
+          type="email"
+          id="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="Email"
+          autoComplete="email"
+          autoFocus
+          required
+        />
 
-      <div className="auth-page">
-        <div className="auth-card">
-          <h1>Log in</h1>
-          <p className="auth-subtitle">Welcome back! Please enter your details.</p>
+        <label htmlFor="password" className="sr-only">Password</label>
+        <input
+          className="field"
+          type="password"
+          id="password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          placeholder="Password"
+          autoComplete="current-password"
+          required
+        />
 
-          {error && <div className="auth-error">{error}</div>}
+        {notice && <p className="message notice" role="status">{notice}</p>}
+        {error && <p className="message error" role="alert">{error}</p>}
 
-          <form onSubmit={handleSubmit}>
-            <div className="auth-field">
-              <label htmlFor="email">Email</label>
-              <div className="auth-input-wrap">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M3 7l9 6 9-6M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" />
-                </svg>
-                <input
-                  type="email"
-                  id="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@example.com"
-                  required
-                />
-              </div>
-            </div>
+        <button type="submit" className="submit" disabled={loading}>
+          {loading ? "Signing in..." : "Sign in"}
+        </button>
+      </form>
 
-            <div className="auth-field">
-              <label htmlFor="password">Password</label>
-              <div className="auth-input-wrap">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <rect x="5" y="11" width="14" height="9" rx="2" />
-                  <path d="M8 11V7a4 4 0 0 1 8 0v4" />
-                </svg>
-                <input
-                  type="password"
-                  id="password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Enter your password"
-                  required
-                />
-              </div>
-            </div>
-
-            <div className="auth-row">
-              <Link to="/forgot-password" className="auth-forgot">Forgot password?</Link>
-            </div>
-
-            <button type="submit" className="auth-submit" disabled={loading}>
-              {loading ? "Logging in..." : "Log in"}
-            </button>
-          </form>
-
-          <p className="auth-switch">
-            Don't have an account? <Link to="/signup">Sign up</Link>
-          </p>
-        </div>
-      </div>
-    </div>
+      <p className="links">
+        <Link to="/forgot-password">Forgot Password?</Link>
+        <Link to="/signup">Create account</Link>
+      </p>
+    </AuthModal>
   );
 }
 

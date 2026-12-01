@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "../supabaseClient";
 import { useAuth } from "../AuthContext";
-import "./auth.css";
+import "../onboarding.css";
 
 function Onboarding() {
   const { user } = useAuth();
@@ -53,147 +53,99 @@ function Onboarding() {
       setError(error.message);
       return;
     }
-    navigate("/");
+    navigate("/dashboard");
   }
 
   return (
-    <div>
-      <nav className="auth-topbar">
-        <span className="auth-topbar-brand">MyProgress</span>
-      </nav>
+    <div className="onboarding-card">
+      <h1 className="onboarding-title">Tell us about you</h1>
+      <p className="onboarding-subtitle">
+        This sets up your daily calorie and macro targets.
+      </p>
 
-      <div className="auth-page">
-        <div className="auth-card">
-          <h1>Tell us about you</h1>
-          <p className="auth-subtitle">
-            This sets up your daily calorie and macro targets.
-          </p>
-
-          {error && <div className="auth-error">{error}</div>}
-
-          <form onSubmit={handleSubmit}>
-            <div className="auth-field">
-              <label htmlFor="goal">Goal</label>
-              <select
-                id="goal"
-                value={goal}
-                onChange={(e) => setGoal(e.target.value)}
-                style={{
-                  width: "100%",
-                  padding: "0.85rem 1rem",
-                  border: "1px solid #d1d5db",
-                  borderRadius: "10px",
-                  fontSize: "1rem",
-                  boxSizing: "border-box",
-                }}
-              >
-                <option value="lose">Lose weight</option>
-                <option value="maintain">Maintain weight</option>
-                <option value="gain">Gain weight</option>
-              </select>
-            </div>
-
-            <div className="auth-field">
-              <label htmlFor="age">Age</label>
-              <input
-                type="number"
-                id="age"
-                value={age}
-                onChange={(e) => setAge(e.target.value)}
-                placeholder="25"
-                required
-                style={{
-                  width: "100%",
-                  padding: "0.85rem 1rem",
-                  border: "1px solid #d1d5db",
-                  borderRadius: "10px",
-                  fontSize: "1rem",
-                  boxSizing: "border-box",
-                }}
-              />
-            </div>
-
-            <div className="auth-field">
-              <label>Height</label>
-              <div style={{ display: "flex", gap: "0.75rem" }}>
-                <input
-                  type="number"
-                  value={heightFt}
-                  onChange={(e) => setHeightFt(e.target.value)}
-                  placeholder="Feet"
-                  required
-                  style={{
-                    width: "100%",
-                    padding: "0.85rem 1rem",
-                    border: "1px solid #d1d5db",
-                    borderRadius: "10px",
-                    fontSize: "1rem",
-                    boxSizing: "border-box",
-                  }}
-                />
-                <input
-                  type="number"
-                  value={heightIn}
-                  onChange={(e) => setHeightIn(e.target.value)}
-                  placeholder="Inches"
-                  style={{
-                    width: "100%",
-                    padding: "0.85rem 1rem",
-                    border: "1px solid #d1d5db",
-                    borderRadius: "10px",
-                    fontSize: "1rem",
-                    boxSizing: "border-box",
-                  }}
-                />
-              </div>
-            </div>
-
-            <div className="auth-field">
-              <label htmlFor="weight">Weight (lb)</label>
-              <input
-                type="number"
-                id="weight"
-                value={weight}
-                onChange={(e) => setWeight(e.target.value)}
-                placeholder="176"
-                required
-                style={{
-                  width: "100%",
-                  padding: "0.85rem 1rem",
-                  border: "1px solid #d1d5db",
-                  borderRadius: "10px",
-                  fontSize: "1rem",
-                  boxSizing: "border-box",
-                }}
-              />
-            </div>
-
-            <div className="auth-field">
-              <label htmlFor="sex">Sex</label>
-              <select
-                id="sex"
-                value={sex}
-                onChange={(e) => setSex(e.target.value)}
-                style={{
-                  width: "100%",
-                  padding: "0.85rem 1rem",
-                  border: "1px solid #d1d5db",
-                  borderRadius: "10px",
-                  fontSize: "1rem",
-                  boxSizing: "border-box",
-                }}
-              >
-                <option value="male">Male</option>
-                <option value="female">Female</option>
-              </select>
-            </div>
-
-            <button type="submit" className="auth-submit" disabled={loading}>
-              {loading ? "Saving..." : "Save and continue"}
-            </button>
-          </form>
+      <form onSubmit={handleSubmit}>
+        <div className="ob-field">
+          <label htmlFor="goal">Goal</label>
+          <select
+            id="goal"
+            className="ob-input"
+            value={goal}
+            onChange={(e) => setGoal(e.target.value)}
+          >
+            <option value="lose">Lose weight</option>
+            <option value="maintain">Maintain weight</option>
+            <option value="gain">Gain weight</option>
+          </select>
         </div>
-      </div>
+
+        <div className="ob-field">
+          <label htmlFor="age">Age</label>
+          <input
+            type="number"
+            id="age"
+            className="ob-input"
+            value={age}
+            onChange={(e) => setAge(e.target.value)}
+            placeholder="25"
+            required
+          />
+        </div>
+
+        <fieldset className="ob-field">
+          <legend>Height</legend>
+          <div className="ob-row">
+            <input
+              type="number"
+              className="ob-input"
+              aria-label="Height, feet"
+              value={heightFt}
+              onChange={(e) => setHeightFt(e.target.value)}
+              placeholder="Feet"
+              required
+            />
+            <input
+              type="number"
+              className="ob-input"
+              aria-label="Height, inches"
+              value={heightIn}
+              onChange={(e) => setHeightIn(e.target.value)}
+              placeholder="Inches"
+            />
+          </div>
+        </fieldset>
+
+        <div className="ob-field">
+          <label htmlFor="weight">Weight (lb)</label>
+          <input
+            type="number"
+            id="weight"
+            className="ob-input"
+            value={weight}
+            onChange={(e) => setWeight(e.target.value)}
+            placeholder="176"
+            required
+          />
+        </div>
+
+        <div className="ob-field">
+          <label htmlFor="sex">Sex</label>
+          <select
+            id="sex"
+            className="ob-input"
+            value={sex}
+            onChange={(e) => setSex(e.target.value)}
+          >
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+          </select>
+        </div>
+
+        {error && <p className="ob-error" role="alert">{error}</p>}
+
+        <button type="submit" className="ob-submit" disabled={loading}>
+          {loading ? "Saving..." : "Save and continue"}
+        </button>
+      </form>
     </div>
   );
 }

@@ -1,0 +1,121 @@
+.landing {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  color: #1c1c1c;
+  font-family: "Roboto", system-ui, "Segoe UI", sans-serif;
+}
+
+.landing-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem clamp(1.25rem, 5vw, 3.75rem);
+  background: #fff;
+  color: #1c1c1c;
+  border-bottom: 2px solid #1c1c1c;
+}
+
+.landing-brand {
+  font-size: 1.75rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: inherit;
+  text-decoration: none;
+}
+
+.landing-nav {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.landing-nav a {
+  font-size: 1rem;
+  color: inherit;
+  text-decoration: none;
+  text-underline-offset: 0.35em;
+}
+
+.landing-nav a:hover,
+.landing-nav a.is-current {
+  text-decoration: underline;
+}
+
+.landing-hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  padding: 0 clamp(1.25rem, 5vw, 3.75rem) 8vh;
+}
+
+.landing .landing-title {
+  margin: 0;
+  max-width: 18ch;
+  text-align: center;
+  font-family: inherit;
+  font-size: clamp(2.5rem, 7vw, 5.25rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: #1c1c1c;
+}
+
+.landing-pills {
+  width: 100%;
+  max-width: 1200px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1.25rem, 5vw, 4rem);
+}
+
+.pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 4.5rem;
+  padding: 0 1.5rem;
+  border: 1px solid #1c1c1c;
+  border-radius: 999px;
+  color: #1c1c1c;
+  background: transparent;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  text-align: center;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.pill:hover {
+  background: #1c1c1c;
+  color: #fff;
+}
+
+.landing a:focus-visible {
+  outline: 2px solid #1c1c1c;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.pill:focus-visible {
+  border-radius: 999px;
+}
+
+@media (max-width: 800px) {
+  .landing-pills {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill {
+    transition: none;
+  }
+}
