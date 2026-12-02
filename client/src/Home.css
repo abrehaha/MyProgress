@@ -1,0 +1,396 @@
+/* Home page */
+.home .home-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.home .home-top .page-title {
+  margin: 0;
+  font-size: 1.4rem;
+  line-height: 1.2;
+}
+
+.home .home-top .muted {
+  margin-top: 0.25rem;
+  font-size: 0.85rem;
+}
+
+.home .quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.app-main .home .quick-actions .btn {
+  padding: 0.4rem 0.9rem;
+  font-size: 0.8rem;
+}
+
+/* Summary row: five cards and the rest timer */
+.home .home-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 14rem;
+  gap: 1rem;
+  align-items: start;
+}
+
+.home .stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: 0.625rem;
+}
+
+.home .stat-card {
+  background: #fff;
+  border: 1px solid #e2e2e2;
+  border-radius: 10px;
+  padding: 0.55rem 0.8rem;
+}
+
+.home .stat-card .stat-label {
+  margin: 0;
+  font-size: 0.75rem;
+  color: #6b6b6b;
+}
+
+.home .stat-card .stat-big {
+  margin: 0.1rem 0 0.4rem;
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.home .stat-card .stat-of {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: #6b6b6b;
+  letter-spacing: 0;
+}
+
+.home .stat-card .stat-note {
+  margin: 0.35rem 0 0;
+  font-size: 0.7rem;
+  color: #6b6b6b;
+}
+
+.home .stat-card .bar {
+  height: 6px;
+}
+
+.home .stat-card .bar-fill,
+.home .panel-card .bar-fill:not(.over) {
+  background: #16a34a;
+}
+
+.home .home-fine {
+  margin: 0.5rem 0 0;
+  font-size: 0.7rem;
+  color: #6b6b6b;
+}
+
+/* Rest timer */
+.home aside .card {
+  padding: 0.7rem;
+  text-align: center;
+}
+
+.home aside .chip-row {
+  justify-content: center;
+  gap: 0.3rem;
+}
+
+.home aside .chip {
+  padding: 0.15rem 0.55rem;
+  font-size: 0.7rem;
+}
+
+.home aside .timer-time {
+  margin: 0.5rem 0 0;
+  font-size: 1.8rem;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.home aside .card .muted {
+  margin: 0.2rem 0 0.35rem;
+  min-height: 1rem;
+  font-size: 0.7rem;
+}
+
+.home aside .form-actions {
+  justify-content: center;
+  gap: 0.3rem;
+  margin-top: 0;
+}
+
+.app-main .home aside .form-actions .btn {
+  padding: 0.3rem 0.7rem;
+  font-size: 0.75rem;
+}
+
+/* Panels row */
+.home .home-panels {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 1.1rem;
+}
+
+.home .panel-card {
+  background: #fff;
+  border: 1px solid #e2e2e2;
+  border-radius: 10px;
+  padding: 0.7rem 0.9rem 0.9rem;
+  min-height: 10.5rem;
+}
+
+.home .panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.home .panel-title {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #1c1c1c;
+}
+
+.home .panel-link {
+  flex-shrink: 0;
+  font-size: 0.7rem;
+  color: #1c1c1c;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.home .panel-card .muted {
+  font-size: 0.75rem;
+}
+
+.home .macro-row + .macro-row {
+  margin-top: 0.7rem;
+}
+
+.home .macro-head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.25rem;
+  font-size: 0.75rem;
+}
+
+.home .panel-card .bar {
+  height: 6px;
+}
+
+/* Calories by day */
+.home .week-plot {
+  position: relative;
+  height: 6.5rem;
+  margin-top: 0.25rem;
+  border-bottom: 1px solid #d9d9d9;
+}
+
+.home .week-cols {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.35rem;
+}
+
+.home .week-col {
+  display: flex;
+  align-items: flex-end;
+}
+
+.home .week-bar {
+  width: 100%;
+  border-radius: 3px 3px 0 0;
+  background: #16a34a;
+}
+
+.home .week-bar[data-empty] {
+  background: #d6d6d6;
+}
+
+.home .week-target {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed #6b6b6b;
+  pointer-events: none;
+}
+
+.home .week-target span {
+  position: absolute;
+  right: 0;
+  bottom: 0.1rem;
+  padding: 0 0.15rem;
+  background: #fff;
+  font-size: 0.65rem;
+  color: #6b6b6b;
+}
+
+.home .week-labels {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.35rem;
+  margin-top: 0.25rem;
+  text-align: center;
+  font-size: 0.65rem;
+  color: #6b6b6b;
+}
+
+.home .week-labels .is-today {
+  color: #1c1c1c;
+  font-weight: 700;
+}
+
+/* Weight trend */
+.home .wchart {
+  position: relative;
+  height: 5.5rem;
+  margin: 0.25rem 0.4rem 0;
+}
+
+.home .wchart svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.home .wdot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: #16a34a;
+}
+
+.home .wlabels {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+  font-size: 0.65rem;
+  color: #6b6b6b;
+}
+
+/* Recent workouts */
+.home .panel-card .entry-list li {
+  padding: 0.45rem 0;
+  font-size: 0.8rem;
+}
+
+.home .panel-card .entry-list .muted {
+  font-size: 0.7rem;
+  text-align: right;
+}
+
+@media (max-width: 1100px) {
+  .home .home-panels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 800px) {
+  .home .home-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .home .home-panels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Large screens: bigger type, and the panel row stretches to fill the page height */
+@media (min-width: 1100px) {
+  .app-shell:has(.home) {
+    display: flex;
+    flex-direction: column;
+  }
+  .app-shell:has(.home) .app-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 1.25rem;
+  }
+  .home {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .home .home-panels {
+    flex: 1;
+    grid-auto-rows: 1fr;
+    margin-top: 1.25rem;
+  }
+  .home .panel-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 14rem;
+  }
+  .home .week-chart,
+  .home .panel-card > div:last-child:has(.wchart) {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .home .week-plot,
+  .home .wchart {
+    flex: 1;
+    height: auto;
+    min-height: 6rem;
+  }
+  .home .panel-card .entry-list,
+  .home .panel-card .macro-stack {
+    flex: 1;
+  }
+  .home .panel-card:has(.macro-row) {
+    justify-content: space-between;
+  }
+}
+
+@media (min-width: 1400px) {
+  .home .home-top .page-title { font-size: 1.7rem; }
+  .home .home-top .muted { font-size: 0.95rem; }
+  .app-main .home .quick-actions .btn { padding: 0.55rem 1.2rem; font-size: 0.95rem; }
+  .home .stat-card { padding: 0.8rem 1rem; }
+  .home .stat-card .stat-label { font-size: 0.9rem; }
+  .home .stat-card .stat-big { font-size: 1.55rem; margin-bottom: 0.6rem; }
+  .home .stat-card .stat-of { font-size: 0.9rem; }
+  .home .stat-card .stat-note { font-size: 0.85rem; }
+  .home .stat-card .bar,
+  .home .panel-card .bar { height: 8px; }
+  .home .home-fine { font-size: 0.85rem; margin-top: 0.7rem; }
+  .home .home-summary { grid-template-columns: minmax(0, 1fr) 17rem; }
+  .home aside .timer-time { font-size: 2.4rem; }
+  .home aside .chip { font-size: 0.85rem; padding: 0.2rem 0.7rem; }
+  .app-main .home aside .form-actions .btn { font-size: 0.9rem; padding: 0.4rem 0.9rem; }
+  .home .panel-card { padding: 1rem 1.2rem 1.2rem; }
+  .home .panel-title { font-size: 1.05rem; }
+  .home .panel-link { font-size: 0.85rem; }
+  .home .macro-head { font-size: 0.95rem; }
+  .home .panel-card .muted { font-size: 0.9rem; }
+  .home .week-target span { font-size: 0.8rem; }
+  .home .week-labels,
+  .home .wlabels { font-size: 0.8rem; }
+  .home .panel-card .entry-list li { font-size: 1rem; padding: 0.7rem 0; }
+  .home .panel-card .entry-list .muted { font-size: 0.85rem; }
+  .home .wdot { width: 10px; height: 10px; margin: -5px 0 0 -5px; }
+}

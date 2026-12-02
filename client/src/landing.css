@@ -1,4 +1,5 @@
 .landing {
+  --brand-green: #16a34a;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -11,28 +12,45 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 1.5rem clamp(1.25rem, 5vw, 3.75rem);
+  padding: clamp(0.5rem, 1vw, 1rem) clamp(1.25rem, 3vw, 3.5rem);
   background: #fff;
   color: #1c1c1c;
   border-bottom: 2px solid #1c1c1c;
 }
 
 .landing-brand {
-  font-size: 1.75rem;
-  font-weight: 400;
-  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   color: inherit;
   text-decoration: none;
+}
+
+.landing-brand-mark {
+  height: clamp(2.4rem, 3.2vw, 3.6rem);
+  width: auto;
+}
+
+.landing-wordmark {
+  font-size: clamp(1.3rem, 2.4vw, 2.3rem);
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.landing .accent {
+  color: var(--brand-green);
 }
 
 .landing-nav {
   display: flex;
   align-items: center;
-  gap: 2rem;
+  gap: 1.5rem;
 }
 
 .landing-nav a {
-  font-size: 1rem;
+  font-size: clamp(0.9rem, 1.1vw, 1.2rem);
   color: inherit;
   text-decoration: none;
   text-underline-offset: 0.35em;
@@ -49,47 +67,63 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: clamp(2rem, 5vw, 3.5rem);
-  padding: 0 clamp(1.25rem, 5vw, 3.75rem) 8vh;
+  gap: clamp(1.1rem, 2.4vw, 2.6rem);
+  padding: 1.5rem clamp(1.25rem, 5vw, 3.75rem) 9vh;
+}
+
+.landing-hero-mark {
+  width: clamp(5.5rem, 11.5vw, 13rem);
+  height: auto;
 }
 
 .landing .landing-title {
   margin: 0;
-  max-width: 18ch;
   text-align: center;
   font-family: inherit;
-  font-size: clamp(2.5rem, 7vw, 5.25rem);
+  font-size: clamp(2rem, 4.8vw, 5.4rem);
   font-weight: 700;
   line-height: 1.05;
   letter-spacing: -0.035em;
   color: #1c1c1c;
 }
 
+.landing .landing-title .line {
+  display: block;
+}
+
 .landing-pills {
   width: 100%;
-  max-width: 1200px;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: clamp(1.25rem, 5vw, 4rem);
+  max-width: 1400px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(0.75rem, 2vw, 2rem);
 }
 
 .pill {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 4.5rem;
-  padding: 0 1.5rem;
-  border: 1px solid #1c1c1c;
+  gap: 0.7em;
+  min-height: clamp(3.1rem, 4.4vw, 5rem);
+  padding: 0 clamp(1.25rem, 2.6vw, 3rem);
+  border: 1.5px solid #1c1c1c;
   border-radius: 999px;
   color: #1c1c1c;
   background: transparent;
-  font-size: 0.9rem;
+  font-size: clamp(0.85rem, 1.2vw, 1.35rem);
   font-weight: 500;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   text-decoration: none;
   text-align: center;
   transition: background-color 0.15s, color 0.15s;
+}
+
+.pill-icon {
+  width: 1.5em;
+  height: 1.5em;
+  flex-shrink: 0;
 }
 
 .pill:hover {
@@ -103,14 +137,25 @@
   border-radius: 4px;
 }
 
-.pill:focus-visible {
+.landing .pill:focus-visible {
   border-radius: 999px;
 }
 
 @media (max-width: 800px) {
   .landing-pills {
-    grid-template-columns: 1fr;
+    flex-direction: column;
+    align-items: stretch;
     max-width: 420px;
+  }
+}
+
+@media (max-width: 520px) {
+  .landing-brand-mark {
+    height: 2rem;
+  }
+
+  .landing-nav {
+    gap: 1.25rem;
   }
 }
 
