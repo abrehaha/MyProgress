@@ -1,16 +1,24 @@
-# React + Vite
+## myProgress
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A fitness tracker for logging workouts, meals, and body weight, with a Home dashboard that shows your week at a glance.
 
-Currently, two official plugins are available:
+**Features**
+- Sign up, log in, and reset your password (Supabase Auth)
+- Calorie and macro targets calculated from your profile and goal
+- Push/Pull/Legs workout logging with edit and delete
+- Nutrition and weight logging with edit and delete
+- Home dashboard: weekly averages, daily macros, calories by day, weight trend, recent workouts, and a rest timer
+- Profile page with account deletion
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**Tech stack**
+React + Vite (client), Express (server), Supabase (Postgres, Auth, Row Level Security)
 
-## React Compiler
+**Setup**
+1. Run the SQL files in `server/sql/` in order (`001_mvp_tables.sql`, then `002_edit_workouts.sql`) in the Supabase SQL editor.
+2. Copy `server/.env.example` to `server/.env` and fill in your Supabase values.
+3. Create `client/.env` with `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
+4. Install and start each side:
+   - `cd server && npm install && npm run dev` (runs on port 4000)
+   - `cd client && npm install && npm run dev`
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+**Note:** never commit `.env` files. The `SUPABASE_SERVICE_ROLE_KEY` (the `sb_secret_` key) is server-only and is used only for account deletion.
